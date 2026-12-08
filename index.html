@@ -226,6 +226,8 @@ h1{font-size:clamp(38px,6vw,56px)}
 h2{letter-spacing:.04em}
 .en{letter-spacing:.3em}
 .by{font-size:14px;font-weight:700;color:var(--amber);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+/* điện thoại và máy tính bảng không có bàn phím: bỏ dải phím tắt */
+@media (hover:none) and (pointer:coarse){.ctl{display:none}}
 .btn{font-size:16px}
 .btn.ghost{font-size:13px}
 #hw .num small{font-family:var(--body)}

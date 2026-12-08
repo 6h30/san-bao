@@ -242,7 +242,7 @@ h2{letter-spacing:.04em}
 
 <div id="hud">
   <div id="hl" class="pill">
-    <div class="t" id="vname">TIV 2</div>
+    <div class="t" id="vname"></div>
     <div class="row"><label data-en="Hull">Thân xe<span class="sm2">Hull</span></label><div class="bar" id="hp"><i style="width:100%"></i></div></div>
     <div class="row"><label data-en="Anchor">Ghim xe<span class="sm2">Anchor</span></label><div class="bar a" id="an"><i style="width:0"></i></div></div>
   </div>
@@ -328,8 +328,8 @@ h2{letter-spacing:.04em}
     <div data-en="<kbd>Space</kbd> anchor / release"><kbd>Space</kbd> ghim xe / nhả xe</div>
     <div data-en="<kbd>P</kbd> pause &amp;nbsp; <kbd>M</kbd> mute"><kbd>P</kbd> tạm dừng &nbsp; <kbd>M</kbd> tắt tiếng</div>
   </div>
-  <p class="note" data-en="Tip: the wind grows stronger toward the tornado wall, while the very center is calm. An unanchored vehicle is dragged away fast; an anchored one resists far more wind but cannot move. The EF wind scale uses real figures (EF0 from 105 km/h, EF5 above 322 km/h). Vehicle stats are balanced for play, inspired by press and Wikipedia information; they are not official specifications.">Mẹo: gió càng gần thành lốc càng mạnh, còn giữa mắt bão thì lặng. Xe chưa ghim bị gió hút đi rất nhanh; xe đã ghim chịu gió tốt hơn nhiều nhưng không di chuyển được.
-  Thang gió EF dùng số liệu thật (EF0 từ 105 km/h đến EF5 trên 322 km/h). Chỉ số của từng xe trong game là số cân bằng để chơi, lấy cảm hứng từ thông tin báo chí và Wikipedia, không phải thông số kỹ thuật chính thức.</p>
+  <p class="note" data-en="Tip: the wind grows stronger toward the tornado wall, while the very center is calm. An unanchored vehicle is dragged away fast; an anchored one resists far more wind but cannot move. The EF wind scale uses real figures (EF0 from 105 km/h, EF5 above 322 km/h). The vehicles are fictional, and their stats are balanced for play.">Mẹo: gió càng gần thành lốc càng mạnh, còn giữa mắt bão thì lặng. Xe chưa ghim bị gió hút đi rất nhanh; xe đã ghim chịu gió tốt hơn nhiều nhưng không di chuyển được.
+  Thang gió EF dùng số liệu thật (EF0 từ 105 km/h đến EF5 trên 322 km/h). Các xe trong game là xe hư cấu, chỉ số được cân bằng để chơi.</p>
 </div></div>
 
 <script>
@@ -417,54 +417,60 @@ function efName(v){
 
 /* ---------- Xe ---------- */
 const VEHICLES=[
- {id:'tiv1',name:'TIV 1',sub:'Ford F Super Duty 1997 · Sean Casey',color:'#e0a81c',len:50,wid:24,
+ {id:'tiv1',name:'Ong Vàng',sub:'Bán tải bọc thép · máy quay trên nóc',color:'#e0a81c',len:50,wid:24,
   speed:190,accel:300,turn:2.4,hp:100,rU:135,rD:240,deploy:3.0,push:1.0,armor:.25,data:1.25,canDeploy:true,
-  trait:'Máy quay IMAX trên nóc: ghi dữ liệu nhanh hơn các xe khác. Chạy chậm, nên ghim sớm.',
-  fact:'Dựng trên khung Ford F Super Duty 1997, nặng khoảng 6,4 tấn, thép 3 đến 6 mm hàn lên khung ống vuông, kính polycarbonate dày 38 mm, bốn vuốt thủy lực cắm xuống đất. Chủ xe nêu mức chịu gió 265 km/h; thực tế xe từng đứng qua khoảng 200 đến 240 km/h. Xe chạy chậm, chừng 100 đến 130 km/h (số do chủ xe và báo chí nêu).'},
- {id:'tiv2',name:'TIV 2',sub:'Giáp thép · Sean Casey',color:'#6e757c',len:56,wid:28,
+  trait:'Máy quay trên nóc: ghi dữ liệu nhanh hơn các xe khác. Chạy chậm, nên ghim sớm.',
+  fact:'Chiếc xe đầu tiên của đội: một chiếc bán tải được hàn thêm thép tấm, kính dày và bốn vuốt thủy lực cắm xuống đất. Xe không nhanh, nhưng chiếc máy quay trên nóc giúp gom dữ liệu rất đều tay.'},
+ {id:'tiv2',name:'Rùa Sắt',sub:'Xe giáp hạng nặng',color:'#6e757c',len:56,wid:28,
   speed:195,accel:290,turn:1.9,hp:150,rU:210,rD:400,deploy:4.2,push:.75,armor:.5,data:1.15,canDeploy:true,
   trait:'Nặng và dày giáp nhất: chậm, ghim lâu, nhưng khi đã ghim gần như đứng vững trước mọi cơn lốc.',
-  fact:'Dựng trên khung Dodge Ram 3500, nặng khoảng 6,5 đến 7,5 tấn, động cơ Cummins 6,7 L 625 mã lực. Vỏ thép 3 mm trên khung ống vuông 5 cm, kính nhiều lớp dày khoảng 41 mm. Túi khí hạ gầm, tấm chắn hông hạ xuống đất và gai thủy lực cắm xuống, tất cả mất chưa tới 20 giây. Trong chương trình MythBusters, xe đứng sau động cơ một chiếc Boeing 747 ở 400 km/h mà chỉ cong nhẹ gai neo.'},
- {id:'tiv3',name:'TIV 3 "Subanator"',sub:'Subaru Outback độ lại · Sean Casey',color:'#2f6ad0',len:44,wid:22,
+  fact:'Cả thân xe là một khối giáp thép. Trước khi đón lốc, xe hạ gầm, thả tấm chắn hông xuống sát đất và đóng gai neo, nên gió gần như không còn khe nào để luồn vào.'},
+ {id:'tiv3',name:'Chim Én',sub:'Xe gầm cao độ lại, gọn nhẹ',color:'#2f6ad0',len:44,wid:22,
   speed:245,accel:480,turn:3.2,hp:75,rU:100,rD:240,deploy:1.6,push:1.1,armor:.15,data:.9,canDeploy:true,
   trait:'Xe nhẹ, nhanh và ghim nhanh nhất, nhưng mỏng. Chỉ nên đứng ngoài rìa, đừng lao vào lõi.',
-  fact:'Dựa trên Subaru Outback 3,6R 2010, nặng khoảng 1,66 tấn, phủ lớp LINE-X, kính chắn gió và hai kính trước bằng polycarbonate, bốn chân ghim thủy lực ở đầu và đuôi. Trang Wikipedia nêu mức chịu gió khoảng 240 km/h (tầm EF3 thấp) nhưng nguồn dẫn không nhắc tới con số đó. Xe thiết kế để đứng ngoài rìa, không lao thẳng vào lốc. Từ 2/2025 thuộc về Chad Crilley.'},
- {id:'dom3',name:'Dominator 3',sub:'Ford F-350 Super Duty 2012 · Reed Timmer',color:'#202228',acc:'#ff7a1a',len:54,wid:25,
+  fact:'Một chiếc xe gia đình được độ lại với kính chống va đập và bốn chân ghim ở đầu, đuôi. Xe sinh ra để đứng ngoài rìa quan sát, không phải để lao thẳng vào lốc.'},
+ {id:'dom3',name:'Sao Chổi',sub:'Thân giọt nước · túi khí hạ gầm',color:'#202228',acc:'#ff7a1a',len:54,wid:25,
   speed:230,accel:350,turn:2.4,hp:120,rU:190,rD:340,deploy:2.6,push:.6,armor:.4,data:1.2,canDeploy:true,
-  trait:'Thân hình giọt nước trượt gió rất tốt, túi khí hạ gầm chỉ mất khoảng 3 giây. Ghim nhanh hơn TIV 2 nhưng kém bền hơn.',
-  fact:'Dựng trên Ford F-350 Super Duty 2012, nặng khoảng 5,9 tấn, động cơ diesel Powerstroke 6,7 L. Vỏ khí động học bọc Kevlar, kính Lexan, túi khí hạ gầm và gai thủy lực. Đội xe nêu mức chịu gió 338 km/h; xe từng đứng trong gió khoảng 260 km/h và có lần bị trượt xoay vòng thay vì lật. Gai neo cũng hao mòn: tháng 4/2026 một gai mòn trơ phải sửa ven đường.'},
- {id:'arma',name:'Armadillo',sub:'Chevrolet Tahoe 2003 · Cody Howard',color:'#7c8760',len:46,wid:26,
+  trait:'Thân hình giọt nước trượt gió rất tốt, túi khí hạ gầm chỉ mất khoảng 3 giây. Ghim nhanh hơn Rùa Sắt nhưng kém bền hơn.',
+  fact:'Lớp vỏ trơn nhẵn để gió trượt qua thay vì hất xe lên. Hệ thống túi khí và gai thủy lực giúp xe áp sát mặt đất chỉ trong chớp mắt.'},
+ {id:'arma',name:'Cá Sấu',sub:'Xe gầm sát đất · ghim khí nén',color:'#7c8760',len:46,wid:26,
   speed:265,accel:430,turn:3.0,hp:100,rU:230,rD:345,deploy:2.0,push:.55,armor:.35,data:.85,canDeploy:true,
   trait:'Rất thấp và nhanh, ghim bằng khí nén. Thiếu camera ngoài nên ghi dữ liệu chậm, thân xe cũng khá mỏng.',
-  fact:'Dựng trên Chevrolet Tahoe Z71 2003, động cơ LS 5,3 L, bọc thép tấm, hạ gầm bằng túi khí, bốn đến sáu gai ghim (theo bài đăng người hâm mộ). Chịu khoảng 225 đến 257 km/h khi chưa ghim và trên 345 km/h khi ghim. Không có camera ngoài. Một trang khác ghi xe chưa từng hoàn thành một lần đón lốc thật vì hỏng máy. Các số liệu này yếu nguồn.'},
- {id:'dow',name:'Doppler on Wheels',sub:'Xe radar · DOW',color:'#e9ecef',acc:'#d84a3c',len:62,wid:26,
+  fact:'Dáng xe dẹt như một cái nêm, nằm sát đất nên gió khó tìm được chỗ bấu vào. Đổi lại, xe không có camera bên ngoài và vỏ chỉ là thép tấm mỏng.'},
+ {id:'dow',name:'Mắt Thần',sub:'Xe tải gắn radar',color:'#e9ecef',acc:'#d84a3c',len:62,wid:26,
   speed:190,accel:280,turn:2.1,hp:90,rU:150,rD:150,deploy:1,push:1.0,armor:.1,data:1.0,canDeploy:false,radar:true,
   trait:'Quét cơn bão từ xa bằng radar, không cần ghim. Mỏng manh, nên đứng cách lõi vài lần bán kính.',
-  fact:'Xe tải gắn radar băng X bước sóng 3 cm, máy phát 250 kW (DOW6 và DOW7), đo gió trong lốc từ xa. Đo tốt nhất khi cách dưới khoảng 3 km. Năm 1995 ở Dimmitt, Texas, chiếc DOW đầu tiên đứng trước lốc và giữ khoảng cách dưới 3 km. Xe chạy tối đa khoảng 120 km/h.'}
+  fact:'Chiếc xe tải cõng một đĩa radar lớn trên lưng, đo được gió trong lốc từ xa. Càng giữ được khoảng cách vừa phải, số liệu càng đẹp mà xe vẫn an toàn.'}
 ];
 
 if(LANG==='en'){
   const EN={
-  tiv1:['Ford F Super Duty 1997 · Sean Casey',
-    'IMAX camera on the roof: records data faster than the other vehicles. Slow, so anchor early.',
-    'Built on a 1997 Ford F Super Duty chassis, about 6.4 tonnes, with 3 to 6 mm steel welded onto a square-tube frame, 38 mm polycarbonate windows and four hydraulic claws that dig into the ground. The owner states a 265 km/h wind rating; in practice it has stood through about 200 to 240 km/h. It is slow, around 100 to 130 km/h (figures from the owner and the press).'],
-  tiv2:['Steel armor · Sean Casey',
+  tiv1:['Yellow Jacket',
+    'Armored pickup · roof camera',
+    'Roof camera: records data faster than the other vehicles. Slow, so anchor early.',
+    'The first truck on the team: a pickup with welded steel plates, thick windows and four hydraulic claws that dig into the ground. It is not fast, but the camera on the roof gathers data very steadily.'],
+  tiv2:['Iron Turtle',
+    'Heavy armored rig',
     'The heaviest and best armored: slow, and slow to anchor, but once anchored it stands firm against almost any tornado.',
-    'Built on a Dodge Ram 3500 chassis, about 6.5 to 7.5 tonnes, with a 625 hp Cummins 6.7 L engine. 3 mm steel on a 5 cm square-tube frame and laminated windows about 41 mm thick. Air bags lower the body, side skirts drop to the ground and hydraulic spikes dig in, all in under 20 seconds. On MythBusters it stood behind a Boeing 747 engine at 400 km/h and only bent its anchor spikes slightly.'],
-  tiv3:['Modified Subaru Outback · Sean Casey',
+    'The whole body is one block of steel armor. Before a tornado arrives it drops its belly, lowers the side skirts to the ground and drives in its spikes, leaving the wind almost no gap to get under.'],
+  tiv3:['Blue Swift',
+    'Modified compact SUV',
     'Light, fast and the quickest to anchor, but thin. Stay on the edge and keep out of the core.',
-    'Based on a 2010 Subaru Outback 3.6R, about 1.66 tonnes, coated in LINE-X, with a polycarbonate windshield and front windows and four hydraulic anchor legs front and rear. Wikipedia gives a wind rating of about 240 km/h (low EF3), but the cited source does not mention that figure. It is designed to sit on the edge, not to drive into a tornado. Owned by Chad Crilley since February 2025.'],
-  dom3:['Ford F-350 Super Duty 2012 · Reed Timmer',
-    'A teardrop body that sheds wind very well, and air bags that lower it in about 3 seconds. Anchors faster than TIV 2 but is less tough.',
-    'Built on a 2012 Ford F-350 Super Duty, about 5.9 tonnes, with a 6.7 L Powerstroke diesel. Aerodynamic Kevlar-lined shell, Lexan windows, air bags and hydraulic spikes. The team states a 338 km/h wind rating; it has stood in winds of about 260 km/h and once slid and spun instead of flipping. Anchor spikes wear out too: in April 2026 a worn-down spike had to be fixed at the roadside.'],
-  arma:['Chevrolet Tahoe 2003 · Cody Howard',
+    'A family car rebuilt with impact-resistant windows and four anchor legs front and rear. It is made to watch from the edge, not to drive straight into a tornado.'],
+  dom3:['Comet',
+    'Teardrop body · air suspension',
+    'A teardrop body that sheds wind very well, and air bags that lower it in about 3 seconds. Anchors faster than Iron Turtle but is less tough.',
+    'A smooth shell lets the wind slide over instead of lifting the car. Air bags and hydraulic spikes press it to the ground in a blink.'],
+  arma:['Gator',
+    'Low wedge · air-powered anchors',
     'Very low and fast, anchors with compressed air. No outside cameras, so it records data slowly, and the body is fairly thin.',
-    'Built on a 2003 Chevrolet Tahoe Z71 with a 5.3 L LS engine, plated with sheet steel, lowered on air bags, with four to six anchor spikes (according to fan posts). It takes about 225 to 257 km/h unanchored and over 345 km/h anchored. It has no outside cameras. Another site says it never completed a real intercept because of engine trouble. These figures are weakly sourced.'],
-  dow:['Radar truck · DOW',
+    'Flat like a wedge, it sits so close to the ground that the wind struggles to find a grip. The price: no outside cameras and only thin sheet-steel armor.'],
+  dow:['Sky Eye',
+    'Radar truck',
     'Scans the storm from a distance with radar, no anchoring needed. Fragile, so keep a few core radii away.',
-    'A truck carrying an X-band (3 cm) radar with a 250 kW transmitter (DOW6 and DOW7) that measures tornado winds from a distance. It measures best within about 3 km. In 1995 at Dimmitt, Texas, the first DOW stood in front of a tornado and stayed within 3 km. Top speed is about 120 km/h.']
+    'A truck carrying a big radar dish that measures tornado winds from afar. Keep a sensible distance and you get clean numbers while the truck stays safe.']
   };
-  VEHICLES.forEach(v=>{[v.sub,v.trait,v.fact]=EN[v.id];});
+  VEHICLES.forEach(v=>{[v.name,v.sub,v.trait,v.fact]=EN[v.id];});
 }
 
 /* ---------- Giá xe trong gara: có xe trả bằng xu, có xe trả bằng kim cương ---------- */
@@ -491,7 +497,7 @@ const FACTS=[
  'Lốc điển hình rộng khoảng 80 đến 150 m, nhưng lốc dạng nêm rộng tới 1,6 km hoặc hơn. Lốc El Reno năm 2013 rộng khoảng 4,2 km, rộng nhất từng ghi nhận.',
  'Xe săn bão ghim xuống đất để gió không luồn được dưới gầm và hất xe lên. Càng thấp và càng nhẵn, xe càng khó bị cuốn.',
  'Gió mạnh nhất nằm ở thành lốc. Chính giữa mắt lốc lại tương đối lặng, nhưng mảnh vỡ bay quanh đó rất nguy hiểm.',
- 'Người săn bão thật tránh đứng ở hướng lốc đang tiến tới và luôn chừa đường thoát. Dòng TIV là ngoại lệ vì chủ động đón đầu để quay phim và đo đạc.',
+ 'Người săn bão thật tránh đứng ở hướng lốc đang tiến tới và luôn chừa đường thoát. Xe trong game này là ngoại lệ vì chủ động đón đầu để quay phim và đo đạc.',
  'Xe radar Doppler không cần lao vào lốc. Chúng quét từ xa, và đo tốt nhất khi cách lốc dưới khoảng 3 km.',
  'Vết lốc đã ghi nhận có gió rất lớn: radar đo được khoảng 484 km/h ở độ cao vài chục mét trong lốc Bridge Creek, Oklahoma năm 1999. Đó là gió trên cao, không phải sát đất.'
 ];
@@ -503,7 +509,7 @@ if(LANG==='en')FACTS.splice(0,FACTS.length,
  'A typical tornado is about 80 to 150 m wide, but wedge tornadoes reach 1.6 km or more. The 2013 El Reno tornado was about 4.2 km wide, the widest on record.',
  'Chase vehicles anchor to the ground so wind cannot get underneath and lift them. The lower and smoother the vehicle, the harder it is to throw.',
  'The strongest wind is in the tornado wall. The very center is fairly calm, but the debris circling it is very dangerous.',
- 'Real storm chasers avoid sitting in the path of a tornado and always keep an escape route. The TIVs are the exception: they get in its way on purpose to film and measure.',
+ 'Real storm chasers avoid sitting in the path of a tornado and always keep an escape route. The vehicles in this game are the exception: they get in its way on purpose to film and measure.',
  'Doppler radar trucks do not need to drive into a tornado. They scan from a distance and measure best within about 3 km.',
  'Tornado winds can be extreme: radar measured about 484 km/h a few dozen meters above the ground in the 1999 Bridge Creek, Oklahoma tornado. That was wind aloft, not at ground level.');
 const levelName=l=>tr(l.name,l.en);
@@ -1435,7 +1441,7 @@ function buyVehicle(id){
 const GW=900,GH=520,GX0=140,GX1=870,AISLE=260;
 const BAY_ORDER=['tiv1','tiv2','tiv3','dom3','arma','dow'];
 const BAY_W=(GX1-GX0)/3;
-const SHORT={tiv1:'TIV 1',tiv2:'TIV 2',tiv3:'TIV 3',dom3:'DOMINATOR 3',arma:'ARMADILLO',dow:'DOPPLER ON WHEELS'};
+const SHORT=Object.fromEntries(VEHICLES.map(v=>[v.id,v.name.toLocaleUpperCase('vi')]));
 const BAYS=BAY_ORDER.map((id,i)=>{
   const col=i%3,top=i<3,x=GX0+BAY_W*col;
   return {id,x,w:BAY_W,top,y:top?37:304,h:top?174:177,cx:x+BAY_W/2,cy:top?124:392,hd:top?-Math.PI/2:Math.PI/2};

@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;margin-bottom:10px;background:#0d151d}
 .card .swatch{top:22px;right:22px}
 h1{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+#langBtn{position:absolute;right:calc(16px + var(--sr));top:calc(14px + var(--st));background:rgba(12,18,25,.7);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700}
 #start:disabled{opacity:.5;cursor:wait}
 
 .codebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
@@ -220,24 +221,24 @@ body.touch #hint{bottom:34%}
 <div id="hud">
   <div id="hl" class="pill">
     <div class="t" id="vname">TIV 2</div>
-    <div class="row"><label>Thân xe<span class="sm2">Hull</span></label><div class="bar" id="hp"><i style="width:100%"></i></div></div>
-    <div class="row"><label>Ghim xe<span class="sm2">Anchor</span></label><div class="bar a" id="an"><i style="width:0"></i></div></div>
+    <div class="row"><label data-en="Hull">Thân xe<span class="sm2">Hull</span></label><div class="bar" id="hp"><i style="width:100%"></i></div></div>
+    <div class="row"><label data-en="Anchor">Ghim xe<span class="sm2">Anchor</span></label><div class="bar a" id="an"><i style="width:0"></i></div></div>
   </div>
   <div id="hc" class="pill">
-    <div class="t">Dữ liệu cơn bão <span style="opacity:.7;font-size:.8em">· Storm data</span> <b id="dtxt">0%</b></div>
+    <div class="t"><span data-en="Storm data">Dữ liệu cơn bão <span style="opacity:.7;font-size:.8em">· Storm data</span></span> <b id="dtxt">0%</b></div>
     <div class="bar g" id="dt"><i style="width:0"></i></div>
   </div>
   <div id="hr" class="pill">
     <div class="big" id="timer">100</div>
-    <div class="sm" id="lvl">Lốc EF1</div>
+    <div class="sm" id="lvl" data-en="EF1">Lốc EF1</div>
   </div>
   <button id="sndbtn" title="Âm thanh (M)">🔊</button>
   <button id="pausebtn" title="Tạm dừng (P)">⏸</button>
   <div id="hw" class="pill">
     <span class="ef" id="wef">—</span>
-    <div class="num"><span id="wnum">0</span><small>km/h gió</small></div>
+    <div class="num"><span id="wnum">0</span><small data-en="km/h wind">km/h gió</small></div>
     <div id="wb"><i style="width:0"></i><div id="wm"></div></div>
-    <div class="rt" id="rt">Xe chịu được 140 km/h</div>
+    <div class="rt" id="rt" data-en="Vehicle holds up to 140 km/h">Xe chịu được 140 km/h</div>
   </div>
   <div id="toast"></div>
   <div id="hint"></div>
@@ -253,15 +254,16 @@ body.touch #hint{bottom:34%}
 <div id="ov"><div class="box" id="ovbox"></div></div>
 
 <div id="menu"><div class="wrap">
-  <h1>SĂN <span>BÃO</span></h1>
+  <button id="langBtn" type="button"></button>
+  <h1 data-en="STORM <span>CHASE</span>">SĂN <span>BÃO</span></h1>
   <div class="en">STORM CHASE</div>
-  <p class="tag">Lái những chiếc xe bọc thép chuyên đón đầu lốc xoáy. Đến gần cơn bão, ghim xe xuống đất, ghi lại dữ liệu và sống sót khi gió quật tới.</p>
+  <p class="tag" data-en="Drive armored vehicles built to intercept tornadoes. Get close, anchor to the ground, record the data and survive when the wind hits.">Lái những chiếc xe bọc thép chuyên đón đầu lốc xoáy. Đến gần cơn bão, ghim xe xuống đất, ghi lại dữ liệu và sống sót khi gió quật tới.</p>
 
-  <button class="btn" id="quick">▶ Chơi ngay · Play</button>
+  <button class="btn" id="quick" data-en="▶ Play now">▶ Chơi ngay · Play</button>
 
   <div class="daily">
     <div class="dl">
-      <b>Quà mỗi ngày · Daily gift</b>
+      <b data-en="Daily gift">Quà mỗi ngày · Daily gift</b>
       <div class="dots" id="dots"></div>
       <small id="dailyNote"></small>
     </div>
@@ -269,27 +271,27 @@ body.touch #hint{bottom:34%}
   </div>
   <p class="goal" id="goal"></p>
 
-  <h2>1 · Gara · Garage <span class="coins" id="coins"></span><span class="coins gempill" id="gems"></span></h2>
+  <h2><span data-en="1 · Garage">1 · Gara · Garage</span> <span class="coins" id="coins"></span><span class="coins gempill" id="gems"></span></h2>
   <div id="garage">
     <div class="hero">
-      <div class="gscene"><canvas id="gcv"></canvas><div class="gcap">Bấm vào chỗ đậu để xem xe</div></div>
+      <div class="gscene"><canvas id="gcv"></canvas><div class="gcap" data-en="Tap a bay to see the vehicle">Bấm vào chỗ đậu để xem xe</div></div>
       <div class="info" id="ginfo"></div>
     </div>
   </div>
 
   <div class="packs" id="packs" hidden>
-    <b>Mua thêm kim cương · Get diamonds</b>
+    <b data-en="Get diamonds">Mua thêm kim cương · Get diamonds</b>
     <div class="packrow" id="packrow"></div>
-    <p>Kim cương và xe được lưu trên máy này; gỡ ứng dụng thì mất. <span id="packMsg"></span></p>
+    <p><span data-en="Diamonds and vehicles are saved on this device; deleting the app removes them.">Kim cương và xe được lưu trên máy này; gỡ ứng dụng thì mất.</span> <span id="packMsg"></span></p>
   </div>
 
   <div class="codebox">
     <input id="codeIn" type="text" placeholder="Nhập mã" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
-    <button id="codeBtn" class="btn ghost sm">Dùng mã</button>
+    <button id="codeBtn" class="btn ghost sm" data-en="Use code">Dùng mã</button>
     <span id="codeMsg"></span>
   </div>
 
-  <h2>2 · Chọn mùa bão · Storm season <button class="linkbtn" id="unlockAll">mở khóa tất cả mùa</button><button class="linkbtn" id="cheatCoins">+1000 xu (chơi thử)</button></h2>
+  <h2><span data-en="2 · Storm season">2 · Chọn mùa bão · Storm season</span> <button class="linkbtn" id="unlockAll" data-en="unlock all seasons">mở khóa tất cả mùa</button><button class="linkbtn" id="cheatCoins" data-en="+1000 coins (testing)">+1000 xu (chơi thử)</button></h2>
   <div class="levels" id="levels"></div>
 
   <div class="go">
@@ -298,12 +300,12 @@ body.touch #hint{bottom:34%}
   </div>
 
   <div class="ctl">
-    <div><kbd>W</kbd> <kbd>↑</kbd> ga &nbsp; <kbd>S</kbd> <kbd>↓</kbd> lùi/phanh</div>
-    <div><kbd>A</kbd> <kbd>D</kbd> hoặc <kbd>←</kbd> <kbd>→</kbd> bẻ lái</div>
-    <div><kbd>Space</kbd> ghim xe / nhả xe</div>
-    <div><kbd>P</kbd> tạm dừng &nbsp; <kbd>M</kbd> tắt tiếng</div>
+    <div data-en="<kbd>W</kbd> <kbd>↑</kbd> accelerate &amp;nbsp; <kbd>S</kbd> <kbd>↓</kbd> reverse/brake"><kbd>W</kbd> <kbd>↑</kbd> ga &nbsp; <kbd>S</kbd> <kbd>↓</kbd> lùi/phanh</div>
+    <div data-en="<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> steer"><kbd>A</kbd> <kbd>D</kbd> hoặc <kbd>←</kbd> <kbd>→</kbd> bẻ lái</div>
+    <div data-en="<kbd>Space</kbd> anchor / release"><kbd>Space</kbd> ghim xe / nhả xe</div>
+    <div data-en="<kbd>P</kbd> pause &amp;nbsp; <kbd>M</kbd> mute"><kbd>P</kbd> tạm dừng &nbsp; <kbd>M</kbd> tắt tiếng</div>
   </div>
-  <p class="note">Mẹo: gió càng gần thành lốc càng mạnh, còn giữa mắt bão thì lặng. Xe chưa ghim bị gió hút đi rất nhanh; xe đã ghim chịu gió tốt hơn nhiều nhưng không di chuyển được.
+  <p class="note" data-en="Tip: the wind grows stronger toward the tornado wall, while the very center is calm. An unanchored vehicle is dragged away fast; an anchored one resists far more wind but cannot move. The EF wind scale uses real figures (EF0 from 105 km/h, EF5 above 322 km/h). Vehicle stats are balanced for play, inspired by press and Wikipedia information; they are not official specifications.">Mẹo: gió càng gần thành lốc càng mạnh, còn giữa mắt bão thì lặng. Xe chưa ghim bị gió hút đi rất nhanh; xe đã ghim chịu gió tốt hơn nhiều nhưng không di chuyển được.
   Thang gió EF dùng số liệu thật (EF0 từ 105 km/h đến EF5 trên 322 km/h). Chỉ số của từng xe trong game là số cân bằng để chơi, lấy cảm hứng từ thông tin báo chí và Wikipedia, không phải thông số kỹ thuật chính thức.</p>
 </div></div>
 
@@ -317,6 +319,31 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[(Math.random()*a.length)|0];
 const TAU=Math.PI*2;
+
+/* ---------- Hai ngôn ngữ: máy tiếng Việt hoặc đang ở Việt Nam thì tiếng Việt, còn lại tiếng Anh; nút góc trên để đổi ---------- */
+const LANG_KEY='stormchase.lang';
+let LANG='';
+try{LANG=localStorage.getItem(LANG_KEY)||'';}catch(e){}
+LANG=(location.search.match(/[?&]lang=(vi|en)\b/)||[])[1]||LANG;
+if(LANG!=='vi'&&LANG!=='en'){
+  let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  LANG=/^vi\b/i.test(navigator.language||'')||/Ho_Chi_Minh|Saigon/.test(zone)?'vi':'en';
+}
+const tr=(vi,en)=>LANG==='vi'?vi:en;
+document.documentElement.lang=LANG;
+if(LANG==='en'){
+  document.title='Storm Chase';
+  document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en;});
+  document.querySelector('#menu .en').remove();
+  $('codeIn').placeholder='Enter code';
+  $('sndbtn').title='Sound (M)';$('pausebtn').title='Pause (P)';
+  $('tA').textContent='ANCHOR';
+}
+$('langBtn').textContent=tr('English','Tiếng Việt');
+$('langBtn').onclick=()=>{
+  try{localStorage.setItem(LANG_KEY,tr('en','vi'));}catch(e){}
+  location.replace(location.pathname+location.search.replace(/([?&])lang=(vi|en)&?/,'$1').replace(/[?&]$/,''));
+};
 function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d;}
 
 /* ---------- Ảnh (thiếu ảnh nào thì tự vẽ bằng code) ---------- */
@@ -392,6 +419,30 @@ const VEHICLES=[
   fact:'Xe tải gắn radar băng X bước sóng 3 cm, máy phát 250 kW (DOW6 và DOW7), đo gió trong lốc từ xa. Đo tốt nhất khi cách dưới khoảng 3 km. Năm 1995 ở Dimmitt, Texas, chiếc DOW đầu tiên đứng trước lốc và giữ khoảng cách dưới 3 km. Xe chạy tối đa khoảng 120 km/h.'}
 ];
 
+if(LANG==='en'){
+  const EN={
+  tiv1:['Ford F Super Duty 1997 · Sean Casey',
+    'IMAX camera on the roof: records data faster than the other vehicles. Slow, so anchor early.',
+    'Built on a 1997 Ford F Super Duty chassis, about 6.4 tonnes, with 3 to 6 mm steel welded onto a square-tube frame, 38 mm polycarbonate windows and four hydraulic claws that dig into the ground. The owner states a 265 km/h wind rating; in practice it has stood through about 200 to 240 km/h. It is slow, around 100 to 130 km/h (figures from the owner and the press).'],
+  tiv2:['Steel armor · Sean Casey',
+    'The heaviest and best armored: slow, and slow to anchor, but once anchored it stands firm against almost any tornado.',
+    'Built on a Dodge Ram 3500 chassis, about 6.5 to 7.5 tonnes, with a 625 hp Cummins 6.7 L engine. 3 mm steel on a 5 cm square-tube frame and laminated windows about 41 mm thick. Air bags lower the body, side skirts drop to the ground and hydraulic spikes dig in, all in under 20 seconds. On MythBusters it stood behind a Boeing 747 engine at 400 km/h and only bent its anchor spikes slightly.'],
+  tiv3:['Modified Subaru Outback · Sean Casey',
+    'Light, fast and the quickest to anchor, but thin. Stay on the edge and keep out of the core.',
+    'Based on a 2010 Subaru Outback 3.6R, about 1.66 tonnes, coated in LINE-X, with a polycarbonate windshield and front windows and four hydraulic anchor legs front and rear. Wikipedia gives a wind rating of about 240 km/h (low EF3), but the cited source does not mention that figure. It is designed to sit on the edge, not to drive into a tornado. Owned by Chad Crilley since February 2025.'],
+  dom3:['Ford F-350 Super Duty 2012 · Reed Timmer',
+    'A teardrop body that sheds wind very well, and air bags that lower it in about 3 seconds. Anchors faster than TIV 2 but is less tough.',
+    'Built on a 2012 Ford F-350 Super Duty, about 5.9 tonnes, with a 6.7 L Powerstroke diesel. Aerodynamic Kevlar-lined shell, Lexan windows, air bags and hydraulic spikes. The team states a 338 km/h wind rating; it has stood in winds of about 260 km/h and once slid and spun instead of flipping. Anchor spikes wear out too: in April 2026 a worn-down spike had to be fixed at the roadside.'],
+  arma:['Chevrolet Tahoe 2003 · Cody Howard',
+    'Very low and fast, anchors with compressed air. No outside cameras, so it records data slowly, and the body is fairly thin.',
+    'Built on a 2003 Chevrolet Tahoe Z71 with a 5.3 L LS engine, plated with sheet steel, lowered on air bags, with four to six anchor spikes (according to fan posts). It takes about 225 to 257 km/h unanchored and over 345 km/h anchored. It has no outside cameras. Another site says it never completed a real intercept because of engine trouble. These figures are weakly sourced.'],
+  dow:['Radar truck · DOW',
+    'Scans the storm from a distance with radar, no anchoring needed. Fragile, so keep a few core radii away.',
+    'A truck carrying an X-band (3 cm) radar with a 250 kW transmitter (DOW6 and DOW7) that measures tornado winds from a distance. It measures best within about 3 km. In 1995 at Dimmitt, Texas, the first DOW stood in front of a tornado and stayed within 3 km. Top speed is about 120 km/h.']
+  };
+  VEHICLES.forEach(v=>{[v.sub,v.trait,v.fact]=EN[v.id];});
+}
+
 /* ---------- Giá xe trong gara: có xe trả bằng xu, có xe trả bằng kim cương ---------- */
 const PRICE={tiv1:0,tiv3:400,dow:700,arma:1100};
 const GEM_PRICE={dom3:20,tiv2:40};
@@ -421,6 +472,18 @@ const FACTS=[
  'Vết lốc đã ghi nhận có gió rất lớn: radar đo được khoảng 484 km/h ở độ cao vài chục mét trong lốc Bridge Creek, Oklahoma năm 1999. Đó là gió trên cao, không phải sát đất.'
 ];
 
+if(LANG==='en')FACTS.splice(0,FACTS.length,
+ 'The EF scale rates tornadoes by damage and 3-second gusts: EF0 from 105 km/h, EF1 from 138, EF2 from 178, EF3 from 218, EF4 from 267 and EF5 from 323 km/h. These are estimates from damage, not direct measurements.',
+ 'In the US, more than 85% of tornadoes are only EF0 or EF1. EF4 and EF5 together are under 1%, yet they cause most of the severe damage.',
+ 'A tornado moves at about 48 km/h (30 mph) on average. Some barely move, others race at over 100 km/h. That is why chasers get ahead of it instead of following behind.',
+ 'A typical tornado is about 80 to 150 m wide, but wedge tornadoes reach 1.6 km or more. The 2013 El Reno tornado was about 4.2 km wide, the widest on record.',
+ 'Chase vehicles anchor to the ground so wind cannot get underneath and lift them. The lower and smoother the vehicle, the harder it is to throw.',
+ 'The strongest wind is in the tornado wall. The very center is fairly calm, but the debris circling it is very dangerous.',
+ 'Real storm chasers avoid sitting in the path of a tornado and always keep an escape route. The TIVs are the exception: they get in its way on purpose to film and measure.',
+ 'Doppler radar trucks do not need to drive into a tornado. They scan from a distance and measure best within about 3 km.',
+ 'Tornado winds can be extreme: radar measured about 484 km/h a few dozen meters above the ground in the 1999 Bridge Creek, Oklahoma tornado. That was wind aloft, not at ground level.');
+const levelName=l=>tr(l.name,l.en);
+
 /* ---------- Lưu tiến độ ---------- */
 const SAVE_KEY='stormchase.v1';
 let save={unlocked:1,best:0,coins:0,owned:['tiv1'],gems:GEM.welcome,day:'',days:0,wins:[],txns:[]};
@@ -438,7 +501,7 @@ function writeSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}ca
 const isGemCar=id=>GEM_PRICE[id]>0;
 const priceOf=id=>isGemCar(id)?GEM_PRICE[id]:(PRICE[id]||0);
 const walletOf=id=>isGemCar(id)?save.gems:save.coins;
-const priceText=id=>priceOf(id)+(isGemCar(id)?' 💎':' xu');
+const priceText=id=>priceOf(id)+(isGemCar(id)?' 💎':tr(' xu',' coins'));
 
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 const canClaim=()=>dayKey()>save.day;          // so theo ngày trên máy; vặn đồng hồ lùi lại không nhận thêm được
@@ -601,16 +664,18 @@ function startGame(vehId,lvIdx){
   };
   for(let i=0;i<260;i++)G.T.parts.push({a:rnd(0,TAU),r:Math.pow(Math.random(),.7)*2.3+.12,s:rnd(2,8),al:rnd(.15,.5),tone:Math.random()});
   $('vname').textContent=def.name;
-  $('lvl').textContent='Lốc '+L.ef+' · '+L.name;
+  $('lvl').textContent=tr('Lốc ','')+L.ef+' · '+levelName(L);
   $('hint').style.opacity=1;
   $('hint').innerHTML=def.canDeploy
-    ? '<b>Cách chơi:</b> chạy tới gần cơn lốc, giữ khoảng cách vừa đủ rồi nhấn '+(isTouch?'nút cam <b>GHIM</b> ở góc phải dưới':'<b>SPACE (GHIM / Anchor)</b>')+'. Mũi tên cam trên đất chỉ hướng lốc đang tiến: đặt xe phía trước đường đi, ghim sớm rồi để lốc tự đến. Xe ghim xong mới ghi được dữ liệu. Đừng ghim sát thành lốc nếu gió vượt sức chịu của xe.'
-    : '<b>Cách chơi:</b> xe radar ghi dữ liệu từ xa, không cần ghim. Chạy vào tầm quét nhưng tránh vùng gió mạnh hơn 150 km/h.';
+    ? tr('<b>Cách chơi:</b> chạy tới gần cơn lốc, giữ khoảng cách vừa đủ rồi nhấn '+(isTouch?'nút cam <b>GHIM</b> ở góc phải dưới':'<b>SPACE (GHIM / Anchor)</b>')+'. Mũi tên cam trên đất chỉ hướng lốc đang tiến: đặt xe phía trước đường đi, ghim sớm rồi để lốc tự đến. Xe ghim xong mới ghi được dữ liệu. Đừng ghim sát thành lốc nếu gió vượt sức chịu của xe.',
+      '<b>How to play:</b> drive close to the tornado, keep a sensible distance, then '+(isTouch?'tap the orange <b>ANCHOR</b> button at the bottom right':'press <b>SPACE</b> to anchor')+'. The orange arrow on the ground shows where the tornado is heading: park ahead of it, anchor early and let it come to you. Data records only once you are anchored. Do not anchor right by the wall if the wind is beyond your vehicle.')
+    : tr('<b>Cách chơi:</b> xe radar ghi dữ liệu từ xa, không cần ghim. Chạy vào tầm quét nhưng tránh vùng gió mạnh hơn 150 km/h.',
+      '<b>How to play:</b> the radar truck records from a distance, no anchoring needed. Get within scanning range but stay out of winds above 150 km/h.');
   $('menu').style.display='none';$('ov').style.display='none';
   $('hud').style.display='block';
   if(isTouch)$('touch').style.display='block';
   paused=false;initAudio();
-  toast('Tìm cơn lốc! Nhìn mũi tên chỉ hướng.');
+  toast(tr('Tìm cơn lốc! Nhìn mũi tên chỉ hướng.','Find the tornado! Follow the arrow.'));
   last=performance.now();
 }
 
@@ -645,16 +710,16 @@ function toggleMute(){muted=!muted;$('sndbtn').textContent=muted?'🔇':'🔊';}
 function toggleDeploy(){
   if(paused)return;
   const P=G.P;
-  if(!G.def.canDeploy){toast('Xe radar không cần ghim.');return;}
+  if(!G.def.canDeploy){toast(tr('Xe radar không cần ghim.','The radar truck does not anchor.'));return;}
   P.depWant=!P.depWant;
   sfx(P.depWant?90:140,.25,'square',.2,.5);
-  toast(P.depWant?'Đang ghim xe...':'Nhả chân ghim');
+  toast(P.depWant?tr('Đang ghim xe...','Anchoring...'):tr('Nhả chân ghim','Anchors released'));
 }
 function togglePause(force){
   if(!G||G.over)return;
   paused=force===true?true:!paused;
   if(paused){
-    $('ovbox').innerHTML='<h3>Tạm dừng</h3><div class="sub">Nhấn P để chơi tiếp.</div><div class="btns"><button class="btn" id="resume">Chơi tiếp</button><button class="btn ghost" id="quit">Về gara</button></div>';
+    $('ovbox').innerHTML='<h3>'+tr('Tạm dừng','Paused')+'</h3><div class="sub">'+(isTouch?'':tr('Nhấn P để chơi tiếp.','Press P to resume.'))+'</div><div class="btns"><button class="btn" id="resume">'+tr('Chơi tiếp','Resume')+'</button><button class="btn ghost" id="quit">'+tr('Về gara','Garage')+'</button></div>';
     $('ov').style.display='flex';
     $('resume').onclick=()=>togglePause();$('quit').onclick=()=>toMenu();
   }else{$('ov').style.display='none';last=performance.now();}
@@ -689,7 +754,7 @@ function addPart(x,y,vx,vy,life,size,col,grav){G.parts.push({x,y,vx,vy,life,max:
 function damage(n,why){
   const P=G.P;if(G.over)return;
   P.hp-=n;P.shake=Math.min(14,P.shake+n*.6);P.hitT=.25;
-  if(P.hp<=0){P.hp=0;endGame(false,why||'Xe bị lật.');}
+  if(P.hp<=0){P.hp=0;endGame(false,why||tr('Xe bị lật.','Your vehicle flipped.'));}
 }
 
 function update(dt){
@@ -756,7 +821,7 @@ function update(dt){
     if(d<min&&d>0){
       const nx=dx/d,ny=dy/d;P.x+=nx*(min-d);P.y+=ny*(min-d);
       const rel=Math.abs(P.sp)+ps;
-      if(rel>120){damage(Math.min(8,rel/60)*(1-def.armor),'Xe đâm vào vật cản.');sfx(80,.12,'square',.2,.6);}
+      if(rel>120){damage(Math.min(8,rel/60)*(1-def.armor),tr('Xe đâm vào vật cản.','You crashed into an obstacle.'));sfx(80,.12,'square',.2,.6);}
       P.sp*=-.3;P.pvx+=nx*60;P.pvy+=ny*60;
     }
   }
@@ -765,9 +830,9 @@ function update(dt){
   const rating=def.rU+(def.rD-def.rU)*P.dep;
   const ratio=V/rating;
   if(ratio>1){
-    if(ratio>1.5&&!g.over){damage(999,'Gió quá mạnh, xe bị lật tung.');}
-    else damage((ratio-1)*70*dt,'Gió xé nát xe.');
-    if(Math.random()<dt*6)toast('Gió vượt sức chịu của xe!',true);
+    if(ratio>1.5&&!g.over){damage(999,tr('Gió quá mạnh, xe bị lật tung.','The wind was too strong and flipped you.'));}
+    else damage((ratio-1)*70*dt,tr('Gió xé nát xe.','The wind tore your vehicle apart.'));
+    if(Math.random()<dt*6)toast(tr('Gió vượt sức chịu của xe!','Wind beyond your vehicle limit!'),true);
   }
 
   // ghi dữ liệu
@@ -778,7 +843,7 @@ function update(dt){
   }else if(P.dep>=.95&&V>=50){
     rate=11*def.data*clamp((V-50)/120,0,1.6);
   }
-  if(rate>0&&!g.over){g.data+=rate*dt;if(Math.random()<dt*1.2)toast('Đang ghi dữ liệu...');}
+  if(rate>0&&!g.over){g.data+=rate*dt;if(Math.random()<dt*1.2)toast(tr('Đang ghi dữ liệu...','Recording data...'));}
 
   /* --- mảnh vỡ --- */
   const maxDeb=150;
@@ -806,7 +871,7 @@ function update(dt){
         const rel=Math.hypot(d.vx-(Math.cos(P.a)*P.sp+P.pvx),d.vy-(Math.sin(P.a)*P.sp+P.pvy));
         if(rel>60){
           d.hit=true;g.stats.hits++;
-          damage((d.r*.9+2)*(rel/140)*(1-def.armor)*.65,'Mảnh vỡ làm hỏng xe.');
+          damage((d.r*.9+2)*(rel/140)*(1-def.armor)*.65,tr('Mảnh vỡ làm hỏng xe.','Flying debris wrecked your vehicle.'));
           sfx(200+Math.random()*120,.08,'sawtooth',.16,.5);
           for(let j=0;j<6;j++)addPart(P.x,P.y,rnd(-120,120),rnd(-120,120),.4,rnd(1.5,3),'#ffd27a');
           d.vx*=-.3;d.vy*=-.3;
@@ -844,8 +909,8 @@ function update(dt){
 
   /* --- kết thúc --- */
   if(!g.over){
-    if(g.data>=L.target){g.data=L.target;endGame(true,'Đủ dữ liệu. Cả đội thu về an toàn.');}
-    else if(left<=0){endGame(false,'Cơn lốc tan trước khi bạn thu đủ dữ liệu.');}
+    if(g.data>=L.target){g.data=L.target;endGame(true,tr('Đủ dữ liệu. Cả đội thu về an toàn.','All the data is in. The team got out safely.'));}
+    else if(left<=0){endGame(false,tr('Cơn lốc tan trước khi bạn thu đủ dữ liệu.','The tornado died before you got enough data.'));}
   }
 
   audioTick(V,P.sp,!g.over);
@@ -858,7 +923,7 @@ function hud(V,rating){
   $('hp').firstElementChild.style.width=hpPct+'%';
   $('hp').className='bar'+(hpPct>55?' ok':'');
   $('an').firstElementChild.style.width=(def.canDeploy?P.dep*100:0)+'%';
-  if(isTouch){const ta=$('tA');ta.classList.toggle('act',!!P.depWant);ta.innerHTML=!def.canDeploy?'RADAR<span class="sm2">Radar truck</span>':P.dep>=.95?'NHẢ XE<span class="sm2">Release</span>':P.depWant?'ĐANG GHIM<span class="sm2">Anchoring…</span>':'GHIM XE<span class="sm2">Anchor</span>';}
+  if(isTouch){const ta=$('tA');ta.classList.toggle('act',!!P.depWant);ta.innerHTML=!def.canDeploy?tr('RADAR<span class="sm2">Radar truck</span>','RADAR'):P.dep>=.95?tr('NHẢ XE<span class="sm2">Release</span>','RELEASE'):P.depWant?tr('ĐANG GHIM<span class="sm2">Anchoring…</span>','HOLD…'):tr('GHIM XE<span class="sm2">Anchor</span>','ANCHOR');}
   const dp=g.data/L.target*100;
   $('dt').firstElementChild.style.width=dp+'%';$('dtxt').textContent=Math.floor(dp)+'%';
   $('timer').textContent=Math.max(0,Math.ceil(g.T.life-g.T.age))+' s';
@@ -869,7 +934,7 @@ function hud(V,rating){
   wb.style.width=clamp(V/(rating*1.6)*100,0,100)+'%';
   wb.style.background=ratio<.75?'#5fd38d':ratio<1?'#ffb23e':'#ff5a4d';
   $('wm').style.left=(100/1.6)+'%';
-  $('rt').textContent='Xe đang chịu được '+Math.round(rating)+' km/h'+(def.canDeploy&&P.dep<.95?' (chưa ghim xong)':'');
+  $('rt').textContent=tr('Xe đang chịu được ','Vehicle holds up to ')+Math.round(rating)+' km/h'+(def.canDeploy&&P.dep<.95?tr(' (chưa ghim xong)',' (not anchored)'):'');
   $('flash').style.opacity=P.hitT>0?P.hitT*1.1:0;
 }
 
@@ -880,7 +945,7 @@ function hud(V,rating){
 function newCarHint(){
   const can=VEHICLES.filter(v=>!owns(v.id)&&walletOf(v.id)>=priceOf(v.id));
   if(!can.length)return '';
-  return '<div class="did" style="border:1px solid #6b5521;background:#2b2412;color:#ffe3a1">Bạn đủ để mua: <b>'+can.map(v=>v.name+' ('+priceText(v.id)+')').join(', ')+'</b>. Về gara để xem.</div>';
+  return '<div class="did" style="border:1px solid #6b5521;background:#2b2412;color:#ffe3a1">'+tr('Bạn đủ để mua','You can now buy')+': <b>'+can.map(v=>v.name+' ('+priceText(v.id)+')').join(', ')+'</b>. '+tr('Về gara để xem.','See the garage.')+'</div>';
 }
 function endGame(win,msg){
   const g=G;if(g.over)return;g.over=true;
@@ -905,24 +970,24 @@ function endGame(win,msg){
     $('hint').style.opacity=0;
     const next=win&&g.lvIdx+1<LEVELS.length;
     $('ovbox').innerHTML=
-      '<h3 class="'+(win?'win':'lose')+'">'+(win?'Thành công!':'Thất bại')+'</h3>'+
+      '<h3 class="'+(win?'win':'lose')+'">'+(win?tr('Thành công!','Success!'):tr('Thất bại','Failed'))+'</h3>'+
       '<div class="sub">'+msg+'</div>'+
       '<table>'+
-      '<tr><td>Xe</td><td>'+g.def.name+'</td></tr>'+
-      '<tr><td>Cơn lốc</td><td>'+g.L.ef+' · '+g.L.name+' ('+g.L.en+')</td></tr>'+
-      '<tr><td>Dữ liệu thu được</td><td>'+Math.floor(g.data/g.L.target*100)+'%</td></tr>'+
-      '<tr><td>Thân xe còn lại</td><td>'+hpPct+'%</td></tr>'+
-      '<tr><td>Gió mạnh nhất xe từng chịu</td><td>'+Math.round(g.maxWind)+' km/h ('+efName(g.maxWind)+')</td></tr>'+
-      (win?'<tr><td>Điểm</td><td>'+score+(newBest?' · kỷ lục mới':'')+'</td></tr>':'')+
-      '<tr><td>Xu thưởng</td><td>💰 +'+coins+' (đang có '+save.coins+')</td></tr>'+
-      (gemWin?'<tr><td>Thắng mùa này lần đầu</td><td>💎 +'+gemWin+' (đang có '+save.gems+')</td></tr>':'')+
+      '<tr><td>'+tr('Xe','Vehicle')+'</td><td>'+g.def.name+'</td></tr>'+
+      '<tr><td>'+tr('Cơn lốc','Tornado')+'</td><td>'+g.L.ef+' · '+tr(g.L.name+' ('+g.L.en+')',g.L.en)+'</td></tr>'+
+      '<tr><td>'+tr('Dữ liệu thu được','Data collected')+'</td><td>'+Math.floor(g.data/g.L.target*100)+'%</td></tr>'+
+      '<tr><td>'+tr('Thân xe còn lại','Hull left')+'</td><td>'+hpPct+'%</td></tr>'+
+      '<tr><td>'+tr('Gió mạnh nhất xe từng chịu','Strongest wind faced')+'</td><td>'+Math.round(g.maxWind)+' km/h ('+efName(g.maxWind)+')</td></tr>'+
+      (win?'<tr><td>'+tr('Điểm','Score')+'</td><td>'+score+(newBest?tr(' · kỷ lục mới',' · new best'):'')+'</td></tr>':'')+
+      '<tr><td>'+tr('Xu thưởng','Coins')+'</td><td>💰 +'+coins+tr(' (đang có ',' (total ')+save.coins+')</td></tr>'+
+      (gemWin?'<tr><td>'+tr('Thắng mùa này lần đầu','First win of season')+'</td><td>💎 +'+gemWin+tr(' (đang có ',' (total ')+save.gems+')</td></tr>':'')+
       '</table>'+
       newCarHint()+
-      '<div class="did"><b>Bạn có biết?</b> '+pick(FACTS)+'</div>'+
+      '<div class="did"><b>'+tr('Bạn có biết?','Did you know?')+'</b> '+pick(FACTS)+'</div>'+
       '<div class="btns">'+
-      (next?'<button class="btn" id="bn">Mùa kế tiếp</button>':'')+
-      '<button class="btn'+(next?' ghost':'')+'" id="br">Chơi lại</button>'+
-      '<button class="btn ghost" id="bm">Về gara</button></div>';
+      (next?'<button class="btn" id="bn">'+tr('Mùa kế tiếp','Next season')+'</button>':'')+
+      '<button class="btn'+(next?' ghost':'')+'" id="br">'+tr('Chơi lại','Retry')+'</button>'+
+      '<button class="btn ghost" id="bm">'+tr('Về gara','Garage')+'</button></div>';
     $('ov').style.display='flex';
     if(next)$('bn').onclick=()=>{sel.lv=g.lvIdx+1;startGame(g.def.id,sel.lv);};
     $('br').onclick=()=>startGame(g.def.id,g.lvIdx);
@@ -1303,29 +1368,29 @@ function renderGarage(){
   const v=VEHICLES.find(x=>x.id===view),own=owns(v.id),gem=isGemCar(v.id),need=priceOf(v.id)-walletOf(v.id),price=priceText(v.id);
   let act;
   if(own)act=sel.veh===v.id
-    ?'<button class="btn sm off" disabled>Đang dùng</button><span class="hint2">Bấm Xuất phát ở dưới để chơi</span>'
-    :'<button class="btn sm" id="useBtn">Chọn xe này</button>';
+    ?'<button class="btn sm off" disabled>'+tr('Đang dùng','In use')+'</button><span class="hint2">'+tr('Bấm Xuất phát ở dưới để chơi','Press Start below to play')+'</span>'
+    :'<button class="btn sm" id="useBtn">'+tr('Chọn xe này','Use this vehicle')+'</button>';
   else if(need>0)act=gem
-    ?'<button class="btn sm off" disabled>Cần thêm '+need+' 💎</button><span class="hint2">Nhận quà mỗi ngày, thắng mùa mới'+(canSell()?', hoặc mua gói ở dưới':'')+'</span>'
-    :'<button class="btn sm off" disabled>Cần thêm '+need+' xu</button><span class="hint2">Chơi các mùa bão để kiếm xu</span>';
+    ?'<button class="btn sm off" disabled>'+tr('Cần thêm '+need+' 💎',need+' more 💎')+'</button><span class="hint2">'+tr('Nhận quà mỗi ngày, thắng mùa mới','Claim the daily gift, win new seasons')+(canSell()?tr(', hoặc mua gói ở dưới',', or buy a pack below'):'')+'</span>'
+    :'<button class="btn sm off" disabled>'+tr('Cần thêm '+need+' xu',need+' more coins')+'</button><span class="hint2">'+tr('Chơi các mùa bão để kiếm xu','Play storm seasons to earn coins')+'</span>';
   else act=sure===v.id
-    ?'<button class="btn sm sure" id="buyBtn">Bấm lần nữa để mua</button><span class="hint2">'+price+'</span>'
-    :'<button class="btn sm '+(gem?'gem':'buy')+'" id="buyBtn">Mua · '+price+'</button>';
+    ?'<button class="btn sm sure" id="buyBtn">'+tr('Bấm lần nữa để mua','Tap again to buy')+'</button><span class="hint2">'+price+'</span>'
+    :'<button class="btn sm '+(gem?'gem':'buy')+'" id="buyBtn">'+tr('Mua','Buy')+' · '+price+'</button>';
   $('ginfo').innerHTML=
     '<img class="banner'+(own?'':' locked')+'" src="img/card_'+v.id+'.jpg" alt=""'+imgErr+'>'+
-    (own?'<span class="chip own">Đã có trong gara</span>':'<span class="chip lock">Chưa sở hữu · '+price+'</span>')+
+    (own?'<span class="chip own">'+tr('Đã có trong gara','In your garage')+'</span>':'<span class="chip lock">'+tr('Chưa sở hữu','Locked')+' · '+price+'</span>')+
     '<div class="nm">'+v.name+'</div><div class="sb">'+v.sub+'</div>'+
-    '<div class="st"><span>Tốc độ</span>'+bar('',v.speed/265*100)+
-    '<span>Giáp</span>'+bar('',v.armor/.45*100)+
-    '<span>Gió (thường)</span>'+bar('a',v.rU/260*100)+
-    '<span>Gió (ghim)</span>'+bar('a',v.canDeploy?v.rD/420*100:v.rU/420*100)+
-    '<span>Ghi dữ liệu</span>'+bar('g',v.data/1.25*100)+'</div>'+
+    '<div class="st"><span>'+tr('Tốc độ','Speed')+'</span>'+bar('',v.speed/265*100)+
+    '<span>'+tr('Giáp','Armor')+'</span>'+bar('',v.armor/.45*100)+
+    '<span>'+tr('Gió (thường)','Wind (free)')+'</span>'+bar('a',v.rU/260*100)+
+    '<span>'+tr('Gió (ghim)','Wind (anchor)')+'</span>'+bar('a',v.canDeploy?v.rD/420*100:v.rU/420*100)+
+    '<span>'+tr('Ghi dữ liệu','Data rate')+'</span>'+bar('g',v.data/1.25*100)+'</div>'+
     '<div class="trait">'+v.trait+'</div><div class="fact">'+v.fact+'</div>'+
     '<div class="act">'+act+'</div>';
   const ub=$('useBtn');if(ub)ub.onclick=()=>{sel.veh=v.id;refreshMenu();};
   const bb=$('buyBtn');if(bb)bb.onclick=()=>buyVehicle(v.id);
   const n=save.owned.length;
-  $('coins').textContent='💰 '+save.coins+' xu · '+n+'/'+VEHICLES.length+' xe';
+  $('coins').textContent='💰 '+save.coins+tr(' xu · ',' · ')+n+'/'+VEHICLES.length+tr(' xe',' cars');
   $('gems').textContent='💎 '+save.gems;
 }
 function buyVehicle(id){
@@ -1467,7 +1532,7 @@ function renderGBG(){
   g.fillStyle=gl;g.fillRect(0,140,GX0+120,240);
   // biển hiệu trên mái hiên
   g.fillStyle='#10151a';g.fillRect(GX0+250,3,230,22);g.strokeStyle='#e5c04a';g.lineWidth=1.5;g.strokeRect(GX0+250,3,230,22);
-  g.fillStyle='#ffd36b';g.font='800 15px "Segoe UI",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('GARA SĂN BÃO',GX0+365,15);
+  g.fillStyle='#ffd36b';g.font='800 15px "Segoe UI",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(tr('GARA SĂN BÃO','STORM GARAGE'),GX0+365,15);
   g.fillStyle='#8d97a2';for(let x=GX0+10;x<GX1;x+=70){g.fillRect(x,GH-9,22,4);}
   return off;
 }
@@ -1530,7 +1595,7 @@ function drawGarage(){
     g.strokeStyle=b.id===view?'#6fb3ff':play?'#ffb23e':'rgba(255,255,255,.55)';
     rrect(g,b.x+4,b.y+(b.top?0:2),b.w-8,b.h-2,10);g.stroke();
     if(play){const bw=88*u,bh=18*u,by=b.y+(b.top?4:b.h-bh-4);g.fillStyle='#ffb23e';rrect(g,b.cx-bw/2,by,bw,bh,bh/2);g.fill();
-      g.fillStyle='#1b1305';g.font='800 '+(10*u)+'px "Segoe UI",system-ui,sans-serif';g.fillText('ĐANG DÙNG',b.cx,by+bh/2+.5);}
+      g.fillStyle='#1b1305';g.font='800 '+(10*u)+'px "Segoe UI",system-ui,sans-serif';g.fillText(tr('ĐANG DÙNG','IN USE'),b.cx,by+bh/2+.5);}
   }
 }
 function gstep(dt){
@@ -1558,7 +1623,7 @@ gcv.addEventListener('pointerleave',()=>{gHover=null;});
 gcv.addEventListener('click',e=>{const b=gbayAt(e);if(b){view=b.id;sure=null;renderGarage();}});
 function buildMenu(){
   $('levels').innerHTML=LEVELS.map((l,i)=>
-    '<button class="lv" data-i="'+i+'"><b>'+l.ef+'</b><small>'+l.name+' · <i>'+l.en+'</i><br>Gió đỉnh khoảng '+l.v+' km/h</small></button>').join('');
+    '<button class="lv" data-i="'+i+'"><b>'+l.ef+'</b><small>'+tr(l.name+' · <i>'+l.en+'</i>',l.en)+'<br>'+tr('Gió đỉnh khoảng ','Peak wind about ')+l.v+' km/h</small></button>').join('');
   $('levels').querySelectorAll('.lv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<save.unlocked){sel.lv=i;refreshMenu();}});
 }
 function renderDaily(){
@@ -1568,16 +1633,16 @@ function renderDaily(){
   $('dots').innerHTML=h;
   const next=GEM.daily+((save.days+1)%GEM.week===0?GEM.weekBonus:0),b=$('claimBtn');
   b.disabled=!can;b.classList.toggle('off',!can);
-  b.textContent=can?'Nhận '+next+' 💎':'Đã nhận hôm nay';
-  $('dailyNote').textContent=(can?'Mỗi ngày một viên, lần thứ bảy được '+(GEM.daily+GEM.weekBonus)+' viên.':'Mai quay lại nhận tiếp nhé.')+' Nghỉ một hôm cũng không bị đếm lại.';
+  b.textContent=can?tr('Nhận ','Claim ')+next+' 💎':tr('Đã nhận hôm nay','Claimed today');
+  $('dailyNote').textContent=(can?tr('Mỗi ngày một viên, lần thứ bảy được '+(GEM.daily+GEM.weekBonus)+' viên.','One diamond a day, '+(GEM.daily+GEM.weekBonus)+' on the seventh.'):tr('Mai quay lại nhận tiếp nhé.','Come back tomorrow.'))+tr(' Nghỉ một hôm cũng không bị đếm lại.',' Missing a day does not reset your count.');
 }
 function renderGoal(){
   const out=[],left=VEHICLES.filter(v=>!owns(v.id));
   const c=left.filter(v=>!isGemCar(v.id)).sort((a,b)=>priceOf(a.id)-priceOf(b.id))[0];
   const d=left.filter(v=>isGemCar(v.id)).sort((a,b)=>priceOf(a.id)-priceOf(b.id))[0];
-  if(c){const n=priceOf(c.id)-save.coins;out.push(n>0?'🎯 Còn <b>'+n+' xu</b> nữa là mua được '+c.name+'.':'🎯 Bạn đã đủ xu để mua <b>'+c.name+'</b>.');}
-  if(d){const n=priceOf(d.id)-save.gems;out.push(n>0?'💎 Còn <b>'+n+' kim cương</b> nữa tới '+d.name+' (chừng '+daysToGet(n)+' lần nhận quà, nhanh hơn nếu thắng mùa mới).':'💎 Bạn đã đủ kim cương để mua <b>'+d.name+'</b>.');}
-  if(!left.length)out.push('🏆 Gara đã đủ cả '+VEHICLES.length+' xe.');
+  if(c){const n=priceOf(c.id)-save.coins;out.push(n>0?tr('🎯 Còn <b>'+n+' xu</b> nữa là mua được '+c.name+'.','🎯 <b>'+n+' more coins</b> to buy '+c.name+'.'):tr('🎯 Bạn đã đủ xu để mua <b>'+c.name+'</b>.','🎯 You have enough coins for <b>'+c.name+'</b>.'));}
+  if(d){const n=priceOf(d.id)-save.gems;out.push(n>0?tr('💎 Còn <b>'+n+' kim cương</b> nữa tới '+d.name+' (chừng '+daysToGet(n)+' lần nhận quà, nhanh hơn nếu thắng mùa mới).','💎 <b>'+n+' more diamonds</b> to '+d.name+' (about '+daysToGet(n)+' daily gifts, faster if you win new seasons).'):tr('💎 Bạn đã đủ kim cương để mua <b>'+d.name+'</b>.','💎 You have enough diamonds for <b>'+d.name+'</b>.'));}
+  if(!left.length)out.push(tr('🏆 Gara đã đủ cả '+VEHICLES.length+' xe.','🏆 You own all '+VEHICLES.length+' vehicles.'));
   $('goal').innerHTML=out.join('<br>');
 }
 $('claimBtn').onclick=()=>{
@@ -1613,7 +1678,7 @@ function grantPack(id,tx){
   save.gems+=p.n;save.txns.push(String(tx));if(save.txns.length>200)save.txns.shift();
   writeSave();return p.n;
 }
-function thank(n){if(!n)return;initAudio();sfx(780,.4,'triangle',.2,1.6);$('packMsg').textContent='Đã nhận '+n+' 💎. Cảm ơn bạn!';refreshMenu();}
+function thank(n){if(!n)return;initAudio();sfx(780,.4,'triangle',.2,1.6);$('packMsg').textContent=tr('Đã nhận '+n+' 💎. Cảm ơn bạn!','You got '+n+' 💎. Thank you!');refreshMenu();}
 function renderPacks(){
   const list=GEM_PACKS.filter(p=>IAP.prices[p.id]);
   $('packs').hidden=!list.length;
@@ -1622,14 +1687,14 @@ function renderPacks(){
 }
 async function buyPack(id){
   const s=store();if(!s||IAP.busy)return;
-  IAP.busy=true;$('packMsg').textContent='Đang mở cửa hàng...';renderPacks();
+  IAP.busy=true;$('packMsg').textContent=tr('Đang mở cửa hàng...','Opening the store...');renderPacks();
   try{
     const t=await s.buy(id);
     const n=grantPack(id,(t&&t.transactionId)||('ios-'+Date.now()));
-    if(n)thank(n);else if(/Đang mở/.test($('packMsg').textContent))$('packMsg').textContent='';
+    if(n)thank(n);else if(/Đang mở|Opening/.test($('packMsg').textContent))$('packMsg').textContent='';
   }catch(e){
     const m=String((e&&(e.message||e.code))||e);
-    $('packMsg').textContent=/cancel/i.test(m)?'Đã hủy thanh toán.':/pending|defer/i.test(m)?'Thanh toán đang chờ duyệt, kim cương sẽ vào khi xong.':'Chưa thanh toán được, bạn thử lại sau nhé.';
+    $('packMsg').textContent=/cancel/i.test(m)?tr('Đã hủy thanh toán.','Purchase cancelled.'):/pending|defer/i.test(m)?tr('Thanh toán đang chờ duyệt, kim cương sẽ vào khi xong.','Waiting for approval. Diamonds arrive once it is approved.'):tr('Chưa thanh toán được, bạn thử lại sau nhé.','The purchase did not go through. Please try again later.');
   }
   IAP.busy=false;renderPacks();
 }
@@ -1649,10 +1714,10 @@ function refreshMenu(){
   if(!owns(sel.veh))sel.veh='tiv1';
   renderDaily();renderGoal();
   renderGarage();
-  if(imgsDone){const v=VEHICLES.find(x=>x.id===sel.veh);$('start').textContent='Xuất phát với '+v.name;}
+  if(imgsDone){const v=VEHICLES.find(x=>x.id===sel.veh);$('start').textContent=tr('Xuất phát với ','Start with ')+v.name;}
   $('levels').querySelectorAll('.lv').forEach(b=>{const i=+b.dataset.i;
     b.classList.toggle('lock',i>=save.unlocked);b.classList.toggle('sel',i===sel.lv);});
-  $('bestline').textContent=save.best?('Điểm cao nhất: '+save.best):'';
+  $('bestline').textContent=save.best?(tr('Điểm cao nhất: ','Best score: ')+save.best):'';
 }
 $('start').onclick=()=>{
   if(starting)return;starting=true;initAudio();
@@ -1667,19 +1732,19 @@ $('cheatCoins').onclick=()=>{save.coins+=1000;writeSave();refreshMenu();};
 const CODES={
   MOXE:()=>{                               // mở toàn bộ xe, xe mới chạy vào gara
     const add=BAY_ORDER.filter(id=>!owns(id));
-    if(!add.length)return ['Gara đã đủ cả 6 xe rồi.','bad'];
+    if(!add.length)return [tr('Gara đã đủ cả 6 xe rồi.','You already own all 6.'),'bad'];
     add.forEach((id,i)=>{save.owned.push(id);gcars[id]={p:0,dir:1,run:1,delay:.2+i*.5,dur:carDur(id)};});
-    return ['Đã mở '+add.length+' xe mới. Xem chúng chạy vào gara!','ok'];
+    return [tr('Đã mở '+add.length+' xe mới. Xem chúng chạy vào gara!',add.length+' new vehicles unlocked!'),'ok'];
   },
-  XU5000:()=>{save.coins+=5000;return ['Đã cộng 5000 xu.','ok'];},
-  MOMUA:()=>{save.unlocked=LEVELS.length;return ['Đã mở tất cả các mùa bão.','ok'];},
-  KC100:()=>{save.gems+=100;return ['Đã cộng 100 kim cương.','ok'];}
+  XU5000:()=>{save.coins+=5000;return [tr('Đã cộng 5000 xu.','Added 5000 coins.'),'ok'];},
+  MOMUA:()=>{save.unlocked=LEVELS.length;return [tr('Đã mở tất cả các mùa bão.','All seasons unlocked.'),'ok'];},
+  KC100:()=>{save.gems+=100;return [tr('Đã cộng 100 kim cương.','Added 100 diamonds.'),'ok'];}
 };
 function useCode(){
   const raw=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(!raw)return;
   const fn=CODES[raw],msg=$('codeMsg');
-  if(!fn){msg.textContent='Mã không đúng.';msg.className='bad';return;}
+  if(!fn){msg.textContent=tr('Mã không đúng.','Wrong code.');msg.className='bad';return;}
   initAudio();
   const [t,cls]=fn();
   if(cls==='ok'){sfx(660,.3,'triangle',.18,1.5);writeSave();refreshMenu();$('codeIn').value='';}
@@ -1694,7 +1759,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){togglePause(true);if(AC&&AC.suspend)AC.suspend();}
   else if(!G)refreshMenu();                      // qua ngày mới thì nút quà sáng lại
 });
-$('start').disabled=true;$('quick').disabled=true;$('start').textContent='Đang tải ảnh...';
+$('start').disabled=true;$('quick').disabled=true;$('start').textContent=tr('Đang tải ảnh...','Loading...');
 $('quick').onclick=()=>$('start').onclick();
 const imgsReady=loadImages().then(()=>{imgsDone=true;$('start').disabled=false;$('quick').disabled=false;refreshMenu();parkAll(true);});
 

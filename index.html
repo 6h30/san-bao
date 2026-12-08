@@ -24,6 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #menu::before{content:'';position:absolute;left:0;right:0;top:0;height:600px;pointer-events:none;
   background:linear-gradient(rgba(11,16,21,.25),#0b1015 94%),url(img/cover.jpg) center 30%/cover no-repeat}
 .wrap{max-width:1080px;margin:0 auto;padding:calc(28px + var(--st)) calc(16px + var(--sr)) calc(60px + var(--sb)) calc(16px + var(--sl));position:relative}
+#menu::after{content:'';position:fixed;left:0;right:0;top:0;height:var(--st);background:#0d131a;z-index:3}   /* chữ cuộn lên không đè đồng hồ iPhone */
 .cimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;margin-bottom:10px;background:#0d151d}
 .card .swatch{top:22px;right:22px}
 h1{text-shadow:0 2px 18px rgba(0,0,0,.7)}

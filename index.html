@@ -153,18 +153,21 @@ kbd{background:#0d151d;border:1px solid var(--line);border-bottom-width:2px;bord
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:var(--st) var(--sr) var(--sb) var(--sl);pointer-events:none;z-index:10;display:none}
 .pill{background:rgba(12,18,25,.78);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;backdrop-filter:blur(4px)}
-#hl{position:absolute;left:12px;top:12px;width:min(250px,44vw)}
+#top{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#bars{width:100%;display:grid;gap:8px;align-items:start;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hl hr" "hc btns"}
+#btns{grid-area:btns;display:flex;gap:8px;justify-self:end}
+#hl{grid-area:hl;justify-self:start;width:min(250px,100%)}
 #hl .t{font-size:14px;font-weight:700;margin-bottom:6px}
 .row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-top:5px}
 .row .bar{flex:1;height:9px}
 .row label{width:50px}
 #hp i{background:linear-gradient(90deg,#d83b2f,#ff8a5c)}
 #hp.ok i{background:linear-gradient(90deg,#3aa86a,#7fe3a8)}
-#hc{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(340px,38vw);text-align:center}
+#hc{grid-area:hc;text-align:center;min-width:0}
 #hc .t{font-size:12px;color:var(--dim);margin-bottom:5px}
 #hc .t b{color:var(--text);font-size:15px}
 #hc .bar{height:12px}
-#hr{position:absolute;right:12px;top:12px;text-align:right;min-width:110px}
+#hr{grid-area:hr;justify-self:end;text-align:right;min-width:110px}
 #hr .big{font-size:26px;font-weight:800;line-height:1}
 #hr .sm{font-size:11px;color:var(--dim);margin-top:3px}
 #hw{position:absolute;left:12px;bottom:12px;width:min(270px,48vw)}
@@ -175,24 +178,30 @@ kbd{background:#0d151d;border:1px solid var(--line);border-bottom-width:2px;bord
 #wb i{display:block;height:100%;border-radius:6px;background:var(--green);transition:background .2s}
 #wm{position:absolute;top:-4px;width:3px;height:20px;background:#fff;border-radius:2px}
 #hw .rt{font-size:11px;color:var(--dim);margin-top:6px}
-#toast{position:absolute;left:50%;top:92px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;
-  background:rgba(12,18,25,.85);border:1px solid rgba(255,255,255,.12);font-size:14px;opacity:0;transition:opacity .3s;white-space:nowrap}
-#toast.on{opacity:1}
+@keyframes hfade{from{opacity:0}to{opacity:1}}
+#hint{position:relative;margin-top:22px;width:min(520px,88vw);text-align:center;
+  background:rgba(12,18,25,.85);border:1px solid var(--amber);border-radius:14px;padding:20px 16px 12px;font-size:14px;line-height:1.5;animation:hfade .4s}
+#hint.off{display:none}
+#hintX{position:absolute;top:-18px;right:-10px;width:38px;height:38px;border-radius:50%;pointer-events:auto;
+  background:var(--amber);border:2px solid #1b1305;color:#1b1305;font-size:18px;font-weight:800;line-height:1}
+#toast{display:none;margin-top:8px;max-width:100%;padding:8px 16px;border-radius:20px;text-align:center;
+  background:rgba(12,18,25,.85);border:1px solid rgba(255,255,255,.12);font-size:14px}
+#toast.on{display:block;animation:hfade .3s}
 #toast.warn{border-color:var(--red);color:#ffc7c1}
-#hint{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:min(520px,88vw);text-align:center;
-  background:rgba(12,18,25,.85);border:1px solid var(--amber);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5;transition:opacity .6s}
 #flash{position:fixed;inset:0;background:#ff3b2f;opacity:0;pointer-events:none}
-#sndbtn,#pausebtn{position:absolute;top:12px;pointer-events:auto;width:38px;height:38px;border-radius:10px;background:rgba(12,18,25,.78);
+#sndbtn,#pausebtn{pointer-events:auto;width:38px;height:38px;border-radius:10px;background:rgba(12,18,25,.78);
   border:1px solid rgba(255,255,255,.1);font-size:16px;display:flex;align-items:center;justify-content:center}
-#pausebtn{right:140px} #sndbtn{right:188px}
 @media(max-width:700px){
-  #pausebtn{right:12px;top:90px}#sndbtn{right:56px;top:90px}
-  #hl{width:46vw;padding:6px 9px}#hl .t{font-size:12px;margin-bottom:2px}.row{font-size:10px;margin-top:3px}.row label{width:44px}
-  #hc{top:90px;left:12px;transform:none;width:calc(100% - 120px);padding:6px 10px}
+  #hl{padding:6px 9px}#hl .t{font-size:12px;margin-bottom:2px}.row{font-size:10px;margin-top:3px}.row label{width:44px}
+  #hc{padding:6px 10px}
   #hr{padding:6px 9px;min-width:0}#hr .big{font-size:20px}
-  #toast{top:154px;font-size:12px}
   #hw{padding:6px 10px;width:52vw}#hw .num{font-size:26px}
-  #hint{bottom:30%;font-size:12.5px}
+  #hint{font-size:12.5px}
+}
+/* máy tính, máy tính bảng, điện thoại nằm ngang: cả thanh trên nằm một hàng */
+@media(min-width:700px),(orientation:landscape) and (max-height:520px){
+  #bars{grid-template-columns:min(250px,32vw) minmax(0,1fr) auto auto;grid-template-areas:"hl hc btns hr"}
+  #hc{justify-self:center;width:100%;max-width:380px}
 }
 
 /* ---------- touch ---------- */
@@ -200,14 +209,13 @@ kbd{background:#0d151d;border:1px solid var(--line);border-bottom-width:2px;bord
 .tb{position:absolute;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);
   font-size:26px;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;color:#fff}
 .tb.on{background:rgba(255,178,62,.45)}
-#tL{left:16px;bottom:84px}#tR{left:100px;bottom:84px}#tU{right:100px;bottom:112px}#tD{right:100px;bottom:28px}
 #tA{right:14px;bottom:56px;width:98px;height:98px;background:rgba(255,178,62,.34);border-color:rgba(255,178,62,.9);font-size:17px;font-weight:800;line-height:1.1;text-align:center;box-shadow:0 0 0 4px rgba(255,178,62,.18)}
 #tA.act{background:rgba(255,178,62,.85);color:#1b1305}
 #tA{flex-direction:column;gap:3px}#tA .sm2{font-size:10px;letter-spacing:.06em}
-#tU{right:124px;bottom:128px}#tD{right:124px;bottom:42px}
-#tL{bottom:70px}#tR{bottom:70px}
-body.touch #hw{bottom:190px}
-body.touch #hint{bottom:34%}
+/* vòng tròn hiện ra dưới ngón tay khi trượt để lái */
+#joy{position:fixed;z-index:11;display:none;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,178,62,.75)}
 
 /* ---------- overlay (pause / end) ---------- */
 #ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(6,9,13,.72);padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl))}
@@ -241,37 +249,43 @@ h2{letter-spacing:.04em}
 <canvas id="cv"></canvas>
 
 <div id="hud">
-  <div id="hl" class="pill">
-    <div class="t" id="vname"></div>
-    <div class="row"><label data-en="Hull">Thân xe<span class="sm2">Hull</span></label><div class="bar" id="hp"><i style="width:100%"></i></div></div>
-    <div class="row"><label data-en="Anchor">Ghim xe<span class="sm2">Anchor</span></label><div class="bar a" id="an"><i style="width:0"></i></div></div>
+  <div id="top">
+    <div id="bars">
+      <div id="hl" class="pill">
+        <div class="t" id="vname"></div>
+        <div class="row"><label data-en="Hull">Thân xe<span class="sm2">Hull</span></label><div class="bar" id="hp"><i style="width:100%"></i></div></div>
+        <div class="row"><label data-en="Anchor">Ghim xe<span class="sm2">Anchor</span></label><div class="bar a" id="an"><i style="width:0"></i></div></div>
+      </div>
+      <div id="hc" class="pill">
+        <div class="t"><span data-en="Storm data">Dữ liệu cơn bão <span style="opacity:.7;font-size:.8em">· Storm data</span></span> <b id="dtxt">0%</b></div>
+        <div class="bar g" id="dt"><i style="width:0"></i></div>
+      </div>
+      <div id="hr" class="pill">
+        <div class="big" id="timer">100</div>
+        <div class="sm" id="lvl" data-en="EF1">Lốc EF1</div>
+      </div>
+      <div id="btns">
+        <button id="sndbtn" title="Âm thanh (M)">🔊</button>
+        <button id="pausebtn" title="Tạm dừng (P)">⏸</button>
+      </div>
+    </div>
+    <div id="hint"></div>
+    <div id="toast"></div>
   </div>
-  <div id="hc" class="pill">
-    <div class="t"><span data-en="Storm data">Dữ liệu cơn bão <span style="opacity:.7;font-size:.8em">· Storm data</span></span> <b id="dtxt">0%</b></div>
-    <div class="bar g" id="dt"><i style="width:0"></i></div>
-  </div>
-  <div id="hr" class="pill">
-    <div class="big" id="timer">100</div>
-    <div class="sm" id="lvl" data-en="EF1">Lốc EF1</div>
-  </div>
-  <button id="sndbtn" title="Âm thanh (M)">🔊</button>
-  <button id="pausebtn" title="Tạm dừng (P)">⏸</button>
   <div id="hw" class="pill">
     <span class="ef" id="wef">—</span>
     <div class="num"><span id="wnum">0</span><small data-en="km/h wind">km/h gió</small></div>
     <div id="wb"><i style="width:0"></i><div id="wm"></div></div>
     <div class="rt" id="rt" data-en="Vehicle holds up to 140 km/h">Xe chịu được 140 km/h</div>
   </div>
-  <div id="toast"></div>
-  <div id="hint"></div>
   <div id="flash"></div>
 </div>
 
 <div id="touch">
-  <div class="tb" id="tL">◀</div><div class="tb" id="tR">▶</div>
-  <div class="tb" id="tU">▲</div><div class="tb" id="tD">▼</div>
   <div class="tb" id="tA">GHIM</div>
 </div>
+
+<div id="joy"><i></i></div>
 
 <div id="ov"><div class="box" id="ovbox"></div></div>
 
@@ -695,17 +709,25 @@ function startGame(vehId,lvIdx){
   for(let i=0;i<260;i++)G.T.parts.push({a:rnd(0,TAU),r:Math.pow(Math.random(),.7)*2.3+.12,s:rnd(2,8),al:rnd(.15,.5),tone:Math.random()});
   $('vname').textContent=def.name;
   $('lvl').textContent=tr('Lốc ','')+L.ef+' · '+levelName(L);
-  $('hint').style.opacity=1;
-  $('hint').innerHTML=def.canDeploy
-    ? tr('<b>Cách chơi:</b> chạy tới gần cơn lốc, giữ khoảng cách vừa đủ rồi nhấn '+(isTouch?'nút cam <b>GHIM</b> ở góc phải dưới':'<b>SPACE (GHIM / Anchor)</b>')+'. Mũi tên cam trên đất chỉ hướng lốc đang tiến: đặt xe phía trước đường đi, ghim sớm rồi để lốc tự đến. Xe ghim xong mới ghi được dữ liệu. Đừng ghim sát thành lốc nếu gió vượt sức chịu của xe.',
-      '<b>How to play:</b> drive close to the tornado, keep a sensible distance, then '+(isTouch?'tap the orange <b>ANCHOR</b> button at the bottom right':'press <b>SPACE</b> to anchor')+'. The orange arrow on the ground shows where the tornado is heading: park ahead of it, anchor early and let it come to you. Data records only once you are anchored. Do not anchor right by the wall if the wind is beyond your vehicle.')
-    : tr('<b>Cách chơi:</b> xe radar ghi dữ liệu từ xa, không cần ghim. Chạy vào tầm quét nhưng tránh vùng gió mạnh hơn 150 km/h.',
-      '<b>How to play:</b> the radar truck records from a distance, no anchoring needed. Get within scanning range but stay out of winds above 150 km/h.');
+  $('hint').classList.remove('off');
+  $('hint').innerHTML=isTouch
+    ? (def.canDeploy
+      ? tr('<b>Cách chơi:</b> trượt ngón tay để lái. Chạy tới gần cơn lốc, giữ khoảng cách vừa đủ rồi bấm nút cam <b>GHIM</b>. Mũi tên cam chỉ hướng lốc đi: đặt xe phía trước, ghim sớm rồi để lốc tự đến. Ghim xong mới ghi được dữ liệu.',
+          '<b>How to play:</b> drag to drive. Get close to the tornado, keep a sensible distance, then tap the orange <b>ANCHOR</b> button. The orange arrow shows where it is heading: park ahead of it, anchor early and let it come. Data records only once you are anchored.')
+      : tr('<b>Cách chơi:</b> trượt ngón tay để lái. Xe radar ghi dữ liệu từ xa, không cần ghim. Chạy vào tầm quét nhưng tránh vùng gió mạnh hơn 150 km/h.',
+          '<b>How to play:</b> drag to drive. The radar truck records from a distance, no anchoring needed. Get within scanning range but stay out of winds above 150 km/h.'))
+    : (def.canDeploy
+      ? tr('<b>Cách chơi:</b> chạy tới gần cơn lốc, giữ khoảng cách vừa đủ rồi nhấn <b>SPACE (GHIM / Anchor)</b>. Mũi tên cam trên đất chỉ hướng lốc đang tiến: đặt xe phía trước đường đi, ghim sớm rồi để lốc tự đến. Xe ghim xong mới ghi được dữ liệu. Đừng ghim sát thành lốc nếu gió vượt sức chịu của xe.',
+          '<b>How to play:</b> drive close to the tornado, keep a sensible distance, then press <b>SPACE</b> to anchor. The orange arrow on the ground shows where the tornado is heading: park ahead of it, anchor early and let it come to you. Data records only once you are anchored. Do not anchor right by the wall if the wind is beyond your vehicle.')
+      : tr('<b>Cách chơi:</b> xe radar ghi dữ liệu từ xa, không cần ghim. Chạy vào tầm quét nhưng tránh vùng gió mạnh hơn 150 km/h.',
+          '<b>How to play:</b> the radar truck records from a distance, no anchoring needed. Get within scanning range but stay out of winds above 150 km/h.'));
+  $('hint').insertAdjacentHTML('afterbegin','<button type="button" id="hintX" aria-label="'+tr('Tắt bảng hướng dẫn','Close the guide')+'">✕</button>');
   $('menu').style.display='none';$('ov').style.display='none';
   $('hud').style.display='block';
   if(isTouch)$('touch').style.display='block';
-  paused=false;initAudio();
-  toast(tr('Tìm cơn lốc! Nhìn mũi tên chỉ hướng.','Find the tornado! Follow the arrow.'));
+  paused=false;joyEnd();initAudio();
+  toast(isTouch?tr('Trượt ngón tay để lái, theo mũi tên tìm cơn lốc!','Drag to drive. Follow the arrow to the tornado!')
+    :tr('Tìm cơn lốc! Nhìn mũi tên chỉ hướng.','Find the tornado! Follow the arrow.'));
   last=performance.now();
 }
 
@@ -727,13 +749,40 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 addEventListener('blur',()=>{if(G&&!G.over&&!paused)togglePause(true);});
-function bindTouch(id,key,tap){
-  const el=$(id);
-  const on=e=>{e.preventDefault();initAudio();if(tap){if(G&&!G.over)toggleDeploy();}else keys[key]=true;el.classList.add('on');};
-  const off=e=>{e.preventDefault();if(!tap)keys[key]=false;el.classList.remove('on');};
-  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);
+{
+  const el=$('tA'),off=e=>{e.preventDefault();el.classList.remove('on');};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();if(G&&!G.over)toggleDeploy();el.classList.add('on');});
+  el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);
 }
-bindTouch('tL','left');bindTouch('tR','right');bindTouch('tU','up');bindTouch('tD','down');bindTouch('tA',null,true);
+/* Trượt để lái: kéo ngón tay (hoặc chuột) về hướng nào trên màn hình thì xe chạy về hướng đó */
+const JOY={id:null,x:0,y:0,a:0,m:0},JOY_R=56,JOY_DEAD=12;
+function joyKnob(dx,dy){
+  const el=$('joy');el.style.left=JOY.x+'px';el.style.top=JOY.y+'px';
+  el.firstChild.style.transform='translate('+dx+'px,'+dy+'px)';
+}
+function joyEnd(){JOY.id=null;JOY.m=0;$('joy').style.display='none';}
+cv.addEventListener('pointerdown',e=>{
+  if(!G||G.over||paused||JOY.id!==null)return;
+  e.preventDefault();initAudio();
+  JOY.id=e.pointerId;JOY.x=e.clientX;JOY.y=e.clientY;JOY.m=0;
+  try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  joyKnob(0,0);$('joy').style.display='block';
+  G.hintT=Math.min(G.hintT,3);                   // đã biết lái rồi thì cất bảng hướng dẫn sớm, kẻo che xe
+  if(G.P.depWant)toast(tr('Xe đang ghim. Bấm NHẢ XE để chạy tiếp.','You are anchored. Tap RELEASE to drive.'));
+});
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerId!==JOY.id)return;
+  let dx=e.clientX-JOY.x,dy=e.clientY-JOY.y,d=Math.hypot(dx,dy);
+  if(d>JOY_R){                                  // kéo quá vòng thì tâm đi theo, đổi hướng cho nhanh
+    JOY.x+=dx*(1-JOY_R/d);JOY.y+=dy*(1-JOY_R/d);
+    dx*=JOY_R/d;dy*=JOY_R/d;d=JOY_R;
+  }
+  JOY.a=Math.atan2(dy,dx);JOY.m=d<JOY_DEAD?0:clamp((d-JOY_DEAD)/(JOY_R*.75-JOY_DEAD),.35,1);
+  joyKnob(dx,dy);
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,e=>{if(e.pointerId===JOY.id)joyEnd();}));
+// pointerdown để ngón thứ hai vẫn bấm được khi ngón kia đang lái
+$('hint').addEventListener('pointerdown',e=>{if(e.target.id!=='hintX')return;e.preventDefault();if(G)G.hintT=0;$('hint').classList.add('off');});
 $('pausebtn').addEventListener('click',()=>{if(G&&!G.over)togglePause();});
 $('sndbtn').addEventListener('click',toggleMute);
 function toggleMute(){muted=!muted;$('sndbtn').textContent=muted?'🔇':'🔊';}
@@ -748,6 +797,7 @@ function toggleDeploy(){
 function togglePause(force){
   if(!G||G.over)return;
   paused=force===true?true:!paused;
+  joyEnd();
   if(paused){
     $('ovbox').innerHTML='<h3>'+tr('Tạm dừng','Paused')+'</h3><div class="sub">'+(isTouch?'':tr('Nhấn P để chơi tiếp.','Press P to resume.'))+'</div><div class="btns"><button class="btn" id="resume">'+tr('Chơi tiếp','Resume')+'</button><button class="btn ghost" id="quit">'+tr('Về gara','Garage')+'</button></div>';
     $('ov').style.display='flex';
@@ -755,7 +805,7 @@ function togglePause(force){
   }else{$('ov').style.display='none';last=performance.now();}
 }
 function toMenu(){
-  G=null;paused=false;$('hud').style.display='none';$('touch').style.display='none';$('ov').style.display='none';
+  G=null;paused=false;joyEnd();$('hud').style.display='none';$('touch').style.display='none';$('ov').style.display='none';
   $('menu').style.display='block';if(AC)audioTick(0,0,false);view=sel.veh;sure=null;refreshMenu();parkAll(true);
 }
 let toastTimer=0;
@@ -790,7 +840,7 @@ function damage(n,why){
 function update(dt){
   const g=G,P=g.P,T=g.T,def=g.def,L=g.L;
   g.time+=dt;T.age+=dt;
-  g.hintT-=dt;if(g.hintT<=0)$('hint').style.opacity=0;
+  g.hintT-=dt;if(g.hintT<=0)$('hint').classList.add('off');
 
   /* --- cơn lốc --- */
   const left=T.life-T.age;
@@ -813,8 +863,10 @@ function update(dt){
   }
 
   /* --- xe --- */
-  const gas=(keys['w']||keys['arrowup']||keys['up']?1:0)-(keys['s']||keys['arrowdown']||keys['down']?1:0);
-  const str=(keys['d']||keys['arrowright']||keys['right']?1:0)-(keys['a']||keys['arrowleft']||keys['left']?1:0);
+  let gas=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0);
+  const str=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
+  const joy=JOY.m>0?angDiff(JOY.a,P.a):null;      // góc còn phải quay để khớp hướng ngón tay
+  if(joy!==null)gas=JOY.m*Math.max(.25,Math.cos(joy)); // quay đầu thì bớt ga cho vòng cua gọn
   // ghim
   if(def.canDeploy){
     const rate=1/def.deploy;
@@ -831,6 +883,7 @@ function update(dt){
   P.sp-=P.sp*P.dep*6*dt;
   P.sp=clamp(P.sp,-vmax*.5,vmax);
   P.a+=str*def.turn*dt*clamp(P.sp/90,-1,1)*free;
+  if(joy!==null){const k=def.turn*1.5*dt*clamp(.5+Math.abs(P.sp)/120,0,1)*free;P.a+=clamp(joy,-k,k);}
 
   // gió tại xe
   windAt(P.x,P.y);const V=WV,wx=WX,wy=WY;
@@ -978,7 +1031,7 @@ function newCarHint(){
   return '<div class="did" style="border:1px solid #6b5521;background:#2b2412;color:#ffe3a1">'+tr('Bạn đủ để mua','You can now buy')+': <b>'+can.map(v=>v.name+' ('+priceText(v.id)+')').join(', ')+'</b>. '+tr('Về gara để xem.','See the garage.')+'</div>';
 }
 function endGame(win,msg){
-  const g=G;if(g.over)return;g.over=true;
+  const g=G;if(g.over)return;g.over=true;joyEnd();
   if(AC)audioTick(0,0,false);
   const hpPct=Math.round(g.P.hp/g.def.hp*100),timeLeft=Math.max(0,Math.ceil(g.T.life-g.T.age));
   let score=0;
@@ -997,7 +1050,7 @@ function endGame(win,msg){
   writeSave();
   sfx(win?520:110,win?.5:.8,win?'triangle':'sawtooth',.2,win?1.6:.4);
   setTimeout(()=>{
-    $('hint').style.opacity=0;
+    $('hint').classList.add('off');
     const next=win&&g.lvIdx+1<LEVELS.length;
     $('ovbox').innerHTML=
       '<h3 class="'+(win?'win':'lose')+'">'+(win?tr('Thành công!','Success!'):tr('Thất bại','Failed'))+'</h3>'+
@@ -1340,22 +1393,49 @@ function drawVehicle(P,def,g){
   ctx.restore();
 }
 
+const UI={mapRect:null,arrowRect:null,topE:null};
+// đáy cột thông tin ở trên (thanh trạng thái, bảng hướng dẫn, thông báo); ăn từ từ để mũi tên và bản đồ trượt nhẹ thay vì giật
+function stackBottom(){const t=$('top').getBoundingClientRect().bottom;UI.topE=UI.topE==null||Math.abs(t-UI.topE)>300?t:UI.topE+(t-UI.topE)*.25;return UI.topE;}   // mép trên của bản đồ nhỏ, để mũi tên chỉ lốc không chui xuống dưới nó
 function drawArrow(g,camX,camY){
-  const T=g.T,sx=(T.x-camX)*zoom+VW/2,sy=(T.y-camY)*zoom+VH/2,m=48;
-  if(sx>m&&sx<VW-m&&sy>m+60&&sy<VH-m)return;
-  const a=Math.atan2(T.y-g.P.y,T.x-g.P.x);
-  const ex=clamp(VW/2+Math.cos(a)*VW,m,VW-m),ey=clamp(VH/2+Math.sin(a)*VH,m+70,VH-m-70);
+  const T=g.T,sx=(T.x-camX)*zoom+VW/2,sy=(T.y-camY)*zoom+VH/2,m=36;
+  const box=el=>{const r=el.getBoundingClientRect();return r.width?[r.left,r.top,r.right,r.bottom]:null;};
+  UI.arrowRect=null;
+  if(sx>m&&sx<VW-m&&sy>box($('bars'))[3]+30&&sy<VH-m)return;   // thấy cơn lốc trên màn hình thì không cần mũi tên
+  // các ô HUD đang hiện: mũi tên và nhãn khoảng cách không được nằm đè lên ô nào
+  const fixed=[box($('bars')),box($('hw')),box($('tA')),UI.mapRect].filter(Boolean);
+  const brief=[$('hint').classList.contains('off')?null:box($('hint')),$('toast').classList.contains('on')?box($('toast')):null].filter(Boolean);
+  const a=Math.atan2(T.y-g.P.y,T.x-g.P.x),dx=Math.cos(a),dy=Math.sin(a),cx=VW/2,cy=VH/2;
+  const tx=dx>0?(VW-m-cx)/dx:dx<0?(m-cx)/dx:1e9,ty=dy>0?(VH-m-cy)/dy:dy<0?(m-cy)/dy:1e9,t0=Math.min(tx,ty);
+  // đi từ mép màn hình vào trong, dừng ở chỗ trống đầu tiên trên đúng hướng lốc; chật quá thì bỏ qua bảng hướng dẫn và thông báo (chúng chỉ hiện chốc lát)
+  let t=-1;
+  for(const obs of [fixed.concat(brief),fixed]){
+    const hit=(x,y)=>obs.some(r=>x>r[0]-26&&x<r[2]+26&&y>r[1]-26&&y<r[3]+26);
+    for(let u=t0;u>=56;u-=6){const x=cx+dx*u,y=cy+dy*u;if(!hit(x,y)&&!hit(x-dx*34,y-dy*34)&&!hit(x-dx*17,y-dy*17)){t=u;break;}}
+    if(t>=0)break;
+  }
+  if(t<0)t=t0;
+  const ex=cx+dx*t,ey=cy+dy*t;
   const dist=Math.round(Math.hypot(T.x-g.P.x,T.y-g.P.y));
   ctx.save();ctx.translate(ex,ey);ctx.rotate(a);
   ctx.fillStyle='rgba(255,90,77,.92)';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.restore();
   ctx.fillStyle='#fff';ctx.font='700 13px '+FB;ctx.textAlign='center';
-  ctx.fillText(dist+' m',ex-Math.cos(a)*34,ey-Math.sin(a)*34+4);
+  const lx=ex-dx*34,ly=ey-dy*34;
+  ctx.fillText(dist+' m',lx,ly+4);
+  UI.arrowRect=[Math.min(ex-18,lx-26),Math.min(ey-18,ly-10),Math.max(ex+18,lx+26),Math.max(ey+18,ly+10)];
 }
 
 function drawMinimap(g){
-  const cs=getComputedStyle($('touch')),mw=Math.min(170,VW*.3),mh=mw*WH/WW,x=VW-mw-12-(parseFloat(cs.right)||0),y=VH-mh-12-(isTouch?210:0)-(parseFloat(cs.bottom)||0);
+  const cs=getComputedStyle($('touch')),pr=parseFloat(cs.right)||0,pb=parseFloat(cs.bottom)||0;
+  const top=stackBottom()+12;
+  const land=isTouch&&VW>VH&&VH<520;             // điện thoại nằm ngang: bản đồ nằm bên trái nút GHIM
+  let R=VW-pr-12+3,B=VH-pb-12+3,mw=Math.min(170,VW*.3);
+  if(isTouch&&!land)B=VH-pb-166;                // dọc: bản đồ nằm ngay trên nút GHIM
+  if(land){R=VW-pr-112-12;mw=Math.min(mw,120);}
+  mw=Math.min(mw,(B-3-top)*WW/WH);
+  if(mw<56){UI.mapRect=null;return;}
+  const mh=mw*WH/WW,x=R-3-mw,y=B-3-mh;UI.mapRect=[x-3,y-3,x+mw+3,y+mh+3];
   ctx.fillStyle='rgba(12,18,25,.82)';ctx.fillRect(x-3,y-3,mw+6,mh+6);
   ctx.fillStyle='#4a6330';ctx.fillRect(x,y,mw,mh);
   const k=mw/WW;
